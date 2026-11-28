@@ -1,0 +1,147 @@
+version: 2
+
+models:
+  - name: silver_char
+    description: "Tabela de personagens com diversas limpezas e padronizações realizadas"
+    columns: 
+
+      - name: id_char
+        description: "chave natural do personagem"
+        tests:
+          - unique
+          - not_null
+
+      - name: name_char
+        description: "nome do personagem"
+        tests: 
+          - not_null
+
+      - name: race_char
+        description: "raça do personagem"
+        tests:
+          - accepted_values: 
+              values: ['AINUR', 'BALROG', 'DRAGON', 'DWARF', 'EAGLE', 'ELF', 'ENT', 'GOD',
+                       'GREAT EAGLES','GREAT SPIDERS', 'HALF ELVEN', 'HOBBIT', 'HORSE', 'MAIAR',
+                       'MEN', 'ORC', 'RAVEN', 'STONE-TROLLS', 'UNKNOWN', 'URUK-HAI',
+                        'URULOKI', 'VAMPIRE', 'WEREWOLVES', 'WOLFHOUND', 'WRAITH']  
+
+      - name: birth_char
+        description: "era de nascimento do personagem"
+        tests:
+          - accepted_values: 
+              values: ['BEFORE THE CREATION OF ARDA', 'FIRST AGE', 'SECOND AGE', 'THIRD AGE',
+                       'FOURTH AGE', 'YEARS OF THE TREES', 'UNKNOWN']  
+      
+      - name: gender_char
+        description: "gênero do personagem"
+        tests:
+          - accepted_values:
+               values: ['MALE', 'FEMALE', 'UNKNOWN']  
+
+      - name: death_char
+        description: "era de morte do personagem"
+        tests:
+          - accepted_values: 
+               values: ['STILL ALIVE', 'FIRST AGE', 'SECOND AGE', 'THIRD AGE',
+                       'FOURTH AGE', 'YEARS OF THE TREES', 'UNKNOWN']    
+
+      - name: hair_char
+        description: "cores de cabelo dos personagens"
+        tests: 
+          - accepted_values: 
+              values: ['BLACK', 'BLONDE', 'BROWN', 'DARK', 'GINGER', 'GOLDEN', 'GRAY',
+                      'LEAFY', 'NONE', 'RED', 'SILVER', 'STAR-LIKE', 'UNKNOWN', 'VARIOUS',
+                      'WHITE', 'YELLOW'] 
+
+      - name: realm_char
+        description: "reinos nos quais os personagens passaram durante sua trajetoria"
+        tests: 
+          - not_null
+
+      - name: spouse_char
+        description: "classificacao do personagen quanto a casamento/nao casamento"
+        tests: 
+          - accepted_values:   
+              values: ['MARRIED(NAME UNKNOWN)', 'MARRIED(WELL-KNOWN NAME)', 
+                      'NOT MARRIED','UNKNOWN'] 
+  
+  - name: silver_movie
+    description: "Tabela de filmes com diversas limpezas e padronizações realizadas"
+    columns:
+      - name: id_movie
+        description: "natural key do filme"
+        tests: 
+          - unique
+          - not_null     
+
+      - name: name_movie
+        description: "nome do filme"
+        tests: 
+          - not_null
+
+      - name: runtime
+        description: "tempo de duracao do filme"
+        tests: 
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1000      
+
+      - name: budget_millions
+        description: "orcamento do filme (em milhoes)"
+        tests: 
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 99999
+
+      - name: boxoffice_millions
+        description: "bilheteria arrecadada (em milhoes)"
+        tests: 
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 99999
+
+      - name: academy_award_noms
+        description: "quantidade de nomeacoes a premios"
+        tests: 
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100            
+
+      - name: academy_award_wins
+        description: "quantidade de premios ganhos"
+        tests: 
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100     
+
+      - name: rotten_tomatoes_score
+        description: "score do filme no rotten tomatoes"
+        tests: 
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+
+  - name: silver_quote                       
+    description: "Tabela fato contendo os dialogos dos personagens"
+    columns: 
+         
+      - name: id_quote
+        description: "chave natural do dialogo"
+        tests:
+          - unique
+          - not_null
+      
+      - name: id_movie
+        description: "chave natural do filme"
+        tests:
+          - not_null
+
+      - name: id_char
+        description: "chave natural do personagem"
+        tests: 
+          - not_null        
+
+      - name: dialog
+        description: "dialogo do personagem"
+        tests:
+          - not_null             

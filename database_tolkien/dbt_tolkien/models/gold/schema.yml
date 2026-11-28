@@ -1,0 +1,345 @@
+version: 2
+
+models:
+#1.Tabelas dimensao
+
+  - name: dim_movie
+    description: "Tabela dimensão contendo os dados descritivos dos filmes do universo Tolkien."
+    columns: 
+      - name: movie_key
+        description: "sk (surrogate key) do filme"
+        tests:
+          - unique
+          - not_null     
+
+      - name: trilogy_name     
+        description: "nome da trilogia a qual pertence o filme"
+        tests:
+          - accepted_values: 
+              values: ['THE LORD OF THE RING SERIES', 'THE HOBBIT SERIES']    
+
+  - name: dim_char
+    description: "Tabela dimensão contendo os dados descritivos dos personagens do universo Tolkien."
+    columns:           
+
+      - name: character_key
+        description: "sk (surrogate key) do filme"
+        tests:
+          - unique
+          - not_null     
+
+      - name: death_status
+        description: "status de vida/morte do personagem"
+        tests: 
+          - accepted_values: 
+              values: ['DEAD', 'STILL ALIVE', 'UNKNOWN'] 
+
+#2.Tabela fato      
+  - name: fact_quote                       
+    description: "Tabela fato contendo os dialogos dos personagens"
+    columns: 
+         
+      - name: quote_key
+        description: "sk (surrogate key) do dialogo"
+        tests:
+          - unique
+          - not_null
+      
+      - name: movie_key
+        description: "sk (surrogate key) do filme"
+        tests:
+          - not_null
+
+      - name: name_movie
+        description: "nome do filme do universo Tolkien"
+        tests: 
+          - accepted_values:   
+              values: ['THE FELLOWSHIP OF THE RING', 'THE TWO TOWERS', 'THE RETURN OF THE KING']       
+
+      - name: character_key
+        description: "sk (surrogate key) do personagem"
+        tests:
+          - not_null        
+
+#3. Tabelas analiticas (mart) relacionadas ao personagem
+
+  - name: mart_birth_char
+    description: "Tabela analitica com informacoes a respeito da era de nascimento dos personagens"
+    columns: 
+
+      - name: qtd_char
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1000
+
+      - name: perc_char
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+
+  - name: mart_birth_death_status_char              
+    description: "Tabela analitica com a era de nascimento e o status de vida/morte do personagem"
+    columns:
+      - name: qtde_char
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1000
+
+  - name: mart_birth_race_death_status
+    description: "Tabela analtica com a era de nascimento + raça do personagem e status de vida/morte"
+    columns: 
+        - name: qtde_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000             
+
+  - name: mart_gender_char
+    description: "Tabela analtica com a distribuicao dos personagens por genero"
+    columns: 
+        - name: qtd_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000             
+        
+        - name: perc_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100
+
+  - name: mart_race_char
+    description: "Tabela analtica com a distribuicao dos personagens por raca"
+    columns: 
+        - name: qtde_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000             
+        
+        - name: prop_race_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100      
+
+        - name: total_alive
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000             
+        
+        - name: total_dead
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000         
+
+        - name: dead_alive_unknown
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000             
+        
+        - name: porc_alive
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100         
+  
+  - name: mart_race_gender_char
+    description: "Tabela analtica com a distribuicao dos personagens por raca + genero"
+    columns: 
+        - name: qtd_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000             
+           
+        - name: prop_gender
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100           
+
+  - name: mart_realm_char
+    description: "Tabela analtica com a distribuicao dos personagens por reino"
+    columns: 
+        - name: qtd_char
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 1000 
+
+#4. Tabelas analiticas (mart) relacionadas aos filmes
+
+  - name: mart_movie
+    description: "Tabela analitica com informacoes a respeito dos filmes"
+    columns:
+        - name: runtime_agg
+          description: "Tempo de execução agregado no formato XhYmin"
+          tests:
+            - dbt_utils.expression_is_true:
+                 expression: "~ '^[0-9]+h[0-9]{2}min$'" 
+            
+        - name: ranking_time
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 3 
+      
+        - name: ranking_budget
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 3         
+             
+        - name: perc_budget
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100     
+        
+        - name: ranking_boxoffice 
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 3     
+
+        - name: perc_boxoffice
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100     
+
+        - name: perc_noms_wins
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 0
+                max_value: 100           
+
+  - name: mart_trilogy_movies
+    description: "Tabela analitica contendo informacoes resumidas sobre a trilogia dos filmes"
+    columns:             
+
+        - name: qtd_filmes
+          tests:  
+             - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 3
+
+        - name: runtime_total
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 1000            
+        
+        - name: budget_total
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 1000  
+
+        - name: boxoffice_total
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 10000         
+
+        - name: total_noms
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 100               
+
+        - name: total_wins
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 100         
+
+        - name: noms_wins_perc
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 100                
+
+        - name: media_rotten_tomatoes
+          tests:  
+            - dbt_utils.accepted_range:
+                min_value: 1
+                max_value: 100                      
+
+#4. Tabelas analiticas (mart) relacionadas aos dialogos (quotes)
+
+  - name: mart_quote_birth_char
+    description: "Tabela analitica contendo informacoes sobre a era de nascimento e os
+     dialogos dos personagens"
+    columns:      
+      - name: qtde_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 5000  
+
+  - name: mart_quote_char
+    description: "Tabela analitica com a quantidade de dialogos por personagem"
+    columns:      
+      - name: qtde_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 1000                    
+
+  - name: mart_quote_char_movie
+    description: "Tabela analitica com a quantidade de dialogos por personagem discriminado por filme"
+    columns:      
+      - name: qtde_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 1000   
+  
+  - name: mart_quote_gender_char
+    description: "Tabela analitica com a distribuicao dos dialogos por genero do personagem"
+    columns:      
+      - name: qtde_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10000   
+
+      - name: prop_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 1000                 
+  
+  
+  - name: mart_quote_movie
+    description: "Tabela analitica com a quantidade de dialogos por  filme"
+    columns:      
+      - name: qtde_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 1000 
+              
+      - name: prop_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 1000         
+
+  - name: mart_quote_race_char
+    description: "Tabela analitica com a quantidade de dialogos por raca do personagem"
+    columns:      
+      - name: qtde_dialogos
+        tests:  
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 1000             

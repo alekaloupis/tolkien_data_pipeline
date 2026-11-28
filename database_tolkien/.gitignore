@@ -1,0 +1,33 @@
+# Variáveis de ambiente 
+*.env
+!*.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Pastas geradas pelo dbt
+dbt_tolkien/target/
+dbt_tolkien/logs/
+dbt_tolkien/dbt_packages/
+dbt_tolkien/.user.yml
+dbt_packages/
+target/
+
+# Arquivos do sistema e editores
+.DS_Store
+.vscode/
+__pycache__/
+*.pyc
+
+# Sistema Operacional e Editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Airflow
+airflow-logs/

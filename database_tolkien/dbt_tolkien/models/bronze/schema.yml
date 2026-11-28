@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: bronze_char
+    description: "Tabela crua contendo personagens obtida da extração dos dados da The One API
+                  sem aplicacao de regras de negocio"
+    columns: 
+      - name: _id
+        description: "chave natural do personagem"
+        tests:
+          - unique
+          - not_null
+
+  - name: bronze_movie
+    description: "Tabela crua contendo filmes obtida da extração dos dados da The One API
+                  sem aplicacao de regras de negocio"
+    columns:
+      - name: _id
+        description: "chave natural do filme"
+        tests:
+          - unique
+          - not_null 
+
+  - name: bronze_quote
+    description: "Tabela crua contendo os dialogos obtida da extração dos dados da The One API
+                  sem aplicacao de regras de negocio"
+    columns:
+      - name: _id
+        description: "chave natural do dialogo"
+        tests:
+          - unique
+          - not_null 
+      - name: movie
+        description: "chave natural do filme que pertence o dialogo"
+        tests:
+          - not_null
+      - name: characters
+        description: "chave natural do personagem que participa do dialogo"
+        tests:
+          - not_null    

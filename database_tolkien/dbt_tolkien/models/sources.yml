@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_tolkien             
+    description: "Dados crus da The One API"
+    #database: postgres
+    schema: public                
+    tables:
+    
+      - name: raw_char
+        description: "Personagens crus"
+      - name: raw_movies
+        description: "Filmes crus"
+      - name: raw_quote           
+        description: "Citação cruas da API"

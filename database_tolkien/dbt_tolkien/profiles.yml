@@ -1,0 +1,15 @@
+tolkien_database:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      # O host é o nome do serviço no docker-compose.yaml
+      host: "{{ env_var('DBT_HOST', 'postgres') }}"
+      # As credenciais são puxadas do arquivo .env
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      port: 5432
+      dbname: "{{ env_var('DBT_DBNAME') }}"
+      # O schema vazio permite que o dbt crie as camadas bronze, silver e gold
+      schema: ""
+      threads: 4
