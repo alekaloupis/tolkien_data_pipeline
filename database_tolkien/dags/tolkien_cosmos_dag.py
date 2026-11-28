@@ -53,7 +53,7 @@ with DAG(
     tags=["dbt", "tolkien"],
 ) as dbt_dag:
 
-    # Tarefa responsável por criar as funções PostgreSQL
+    # Executa a macro dbt para criar as funções (UDFs) no PostgreSQL
     criar_funcoes_tratamento = DbtRunOperationLocalOperator(
         task_id="criar_funcoes_tratamento",
         project_dir=DBT_PROJECT_PATH,
