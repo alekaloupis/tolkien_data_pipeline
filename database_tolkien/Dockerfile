@@ -1,6 +1,6 @@
 FROM apache/airflow:2.8.1-python3.11
 
-# 1. Mude para root para ter permissão de escrita no sistema
+# 1. Estabelecendo usuario Airflow
 USER airflow
 
 # 2. Instale os pacotes Python do Airflow (estavam como airflow, mas root funciona)
@@ -25,5 +25,3 @@ RUN python -m venv /opt/airflow/dbt_venv && \
 COPY --chown=airflow:root dbt_tolkien /opt/airflow/dbt_tolkien
 RUN /opt/airflow/dbt_venv/bin/dbt deps --project-dir /opt/airflow/dbt_tolkien
 
-# 5. Volte para o usuário airflow no final do arquivo.
-USER airflow
