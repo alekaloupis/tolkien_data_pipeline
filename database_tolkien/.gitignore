@@ -19,7 +19,7 @@ target/
 
 # Arquivos do sistema e editores
 .DS_Store
-.vscode/
+vscode/
 __pycache__/
 *.pyc
 
