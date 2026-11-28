@@ -1,15 +1,6 @@
-Welcome to your new dbt project!
+# Pipeline ELT completo para dados da API do universo Tolkien.
 
-### Using the starter project
+Esse projeto implementa uma pipeline de ELT (Extract - Load - Transform) completo dos dados da [The One API (https://the-one-api.dev/)] do universo Tolkien.Toda infraestrutura é orquestrada via Docker, garantindo reprodutibilidade do projeto.
 
-Try running the following commands:
-- dbt run
-- dbt test
+O fluxo é organizado pela ferramenta Apache Airflow, que inicia a pipeline executando um script python de extração dos dados da API. Em seguida os dados crus são carregados em um banco de dados Postgres SQL. Dentro do banco de dados são executadas transformações de acordo com a Arquitetura Medalhão (camadas bronze, prata e ouro) efetuadas pelo dbt, perfeitamente integrado ao Airflow através do Astronomer Cosmos. 
 
-
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
