@@ -93,3 +93,18 @@ tolkien_data_pipeline/
 ├── Dockerfile                          # Imagem customizada do Airflow com o ambiente virtual do dbt
 └── README.md                           # Documentação principal do projeto
 ```
+
+## 5. Como executar o projeto 
+
+. Pré-requisitos: [Docker Desktop (https://docs.docker.com/)] e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
+
+
+
+
+
+
+
+
+
+
+
