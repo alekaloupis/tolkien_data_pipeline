@@ -129,6 +129,11 @@ Aguarde alguns instantes enquanto as imagens são construídas (incluindo a inst
 ```bash
 docker compose up airflow-init
 ```
+Em caso de dificuldade de inicialização do Airflow webserver, executar: 
+
+```bash
+docker compose up airflow-webserver
+```
 
 #### 5. Acessando o Airflow:
 
@@ -150,11 +155,17 @@ Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é nec
 - c. Preencha com os seguintes dados:
 
    Connection Id: airflow_db
+  
    Connection Type: Postgres
+  
    Host: postgres (nome do serviço no docker-compose)
+  
    Database: (O mesmo definido no seu .env)
+  
    Login: (O mesmo definido no seu .env)
+  
    Password: (A mesma senha definida no seu .env)
+  
    Port: 5432 (porta interna do container)
 
 #### 7. Executando o Pipeline:
