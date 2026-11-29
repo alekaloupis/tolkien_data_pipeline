@@ -43,24 +43,53 @@ Destacamos abaixo a responsabilidade de cada uma das camadas da Arquitetura Meda
 
 ```
 tolkien_data_pipeline/
-├── analyses/              # Queries SQL ad-hoc do dbt (não materializadas no banco)
-├── dags/                  # Definição das DAGs do Airflow (Extração e Cosmos/dbt)
-├── dbt_tolkien/           # Projeto dbt (transformações e modelagem)
-│   ├── macros/            # Funções SQL customizadas 
-│   ├── models/            # Modelos SQL organizados por camadas
-│   │   ├── bronze/        # Camada Bronze (Raw)
-│   │   ├── silver/        # Camada Prata (Limpeza e Staging)
-│   │   ├── gold/          # Camada Ouro (Modelos de negócio/Marts)
-│   │   └── staging/       # Modelos intermediários (ex: stg_books)
-│   ├── seeds/             # Diretorio para armazenar arquivo csv inicial. Neste projeto não se aplica
-│   ├── snapshots/         # Captura de histórico de mudanças (SCD Type 2). Neste projeto não se aplica
-│   ├── tests/             # Testes de qualidade de dados customizados. Neste projeto não se aplica.
-│   ├── dbt_project.yml    # Configuração principal do projeto dbt
-│   └── profiles.yml       # Configuração de conexão (usando variáveis de ambiente)
-├── scripts/               # Script Python para extração da API (EL - Extract/Load)
-├── .env.example           # Definição de variáveis de ambiente necessárias
-├── .gitignore             # Regras para evitar subir arquivos desnecessários/segredos
-├── docker-compose.yaml    # Definição dos serviços (Airflow, Postgres)
-├── Dockerfile             # Imagem customizada do Airflow (com venv isolado para o dbt)
-└── README.md              # Documentação do projeto
+├── dags/
+│   └── tolkien_cosmos_dag.py           # Definição das DAGs do Airflow (Extração e Transformação via Cosmos)
+├── dbt_tolkien/                        # Diretório raiz do projeto dbt
+│   ├── macros/
+│   │   └── criar_funcoes.sql           # Macro SQL para criação de UDFs customizadas no PostgreSQL
+│   ├── models/
+│   │   ├── bronze/
+│   │   │   ├── bronze_char.sql         # Modelo de extração/espelhamento de personagens (Raw)
+│   │   │   ├── bronze_movie.sql        # Modelo de extração/espelhamento de filmes (Raw)
+│   │   │   ├── bronze_quote.sql        # Modelo de extração/espelhamento de citações (Raw)
+│   │   │   └── schema.yml              # Definição de fontes, testes de qualidade e documentação da Bronze
+│   │   ├── silver/
+│   │   │   ├── silver_char.sql         # Modelo de limpeza, tipagem e padronização de personagens
+│   │   │   ├── silver_movie.sql        # Modelo de limpeza, tipagem e padronização de filmes
+│   │   │   ├── silver_quote.sql        # Modelo de limpeza, tipagem e padronização de citações
+│   │   │   └── schema.yml              # Definição de testes e documentação da Silver
+│   │   ├── gold/
+│   │   │   ├── dimensions/
+│   │   │   │   ├── dim_char.sql        # Dimensão de personagens (modelagem dimensional)
+│   │   │   │   └── dim_movie.sql       # Dimensão de filmes (modelagem dimensional)
+│   │   │   ├── facts/
+│   │   │   │   └── fact_quote.sql      # Tabela Fato contendo as citações e chaves estrangeiras
+│   │   │   └── metrics/
+│   │   │       ├── mart_birth_char.sql                 # Métrica: personagens por ano de nascimento
+│   │   │       ├── mart_birth_death_status_char.sql    # Métrica: personagens por status de nascimento/morte
+│   │   │       ├── mart_birth_race_death_status.sql    # Métrica: personagens por raças e status de mortalidade
+│   │   │       ├── mart_gender_char.sql                # Métrica: distribuição por gênero dos personagens
+│   │   │       ├── mart_movie.sql                      # Métrica: dados agregados de filmes
+│   │   │       ├── mart_quote_birth_char.sql           # Métrica: citações cruzadas com nascimento dos personagens
+│   │   │       ├── mart_quote_char_movie.sql           # Métrica: citações por personagem e filme
+│   │   │       ├── mart_quote_char.sql                 # Métrica: total de citações por personagem
+│   │   │       ├── mart_quote_gender_char.sql          # Métrica: citações por gênero do personagens
+│   │   │       ├── mart_quote_movie.sql                # Métrica: citações por filme
+│   │   │       ├── mart_quote_race_char.sql            # Métrica: citações por raça do personagens
+│   │   │       ├── mart_race_char.sql                  # Métrica: quantidade de personagens por raça
+│   │   │       ├── mart_race_gender_char.sql           # Métrica: cruzamento de raça e gênero dos personagens
+│   │   │       ├── mart_realm_char.sql                 # Métrica: personagens por reino
+│   │   │       ├── mart_trilogy_movies.sql             # Métrica: dados consolidados da trilogia
+│   │   │       └── schema.yml                          # Testes e documentação de toda a camada Gold
+│   │   └── sources.yml                 # Declaração das tabelas de origem (dados criados pelo script Python)
+│   ├── dbt_project.yml                 # Configurações globais do projeto dbt (pastas, materializações)
+│   └── profiles.yml                    # Credenciais de conexão com o PostgreSQL (via variáveis de ambiente)
+├── scripts/
+│   └── extract_api.py                  # Script Python de ingestão (Extrai da API e carrega na Bronze)
+├── .env.example                        # Template das variáveis de ambiente (sem dados sensíveis)
+├── .gitignore                          # Regras para evitar subir pastas temporárias e segredos
+├── docker-compose.yaml                 # Orquestração dos containers (Airflow, Postgres, etc)
+├── Dockerfile                          # Imagem customizada do Airflow com o ambiente virtual do dbt
+└── README.md                           # Documentação principal do projeto
 ```
