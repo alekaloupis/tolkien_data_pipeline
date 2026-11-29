@@ -98,6 +98,29 @@ tolkien_data_pipeline/
 
 . Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
 
+### Passo a Passo
+
+1. Clonar o repositório
+
+```bash
+git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
+cd tolkien_data_pipeline
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
