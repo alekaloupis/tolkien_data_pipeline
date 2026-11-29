@@ -47,7 +47,7 @@ tolkien_data_pipeline/
 │   └── tolkien_cosmos_dag.py           # Definição das DAGs do Airflow (Extração e Transformação via Cosmos)
 ├── dbt_tolkien/                        # Diretório raiz do projeto dbt
 │   ├── macros/
-│   │   └── criar_funcoes.sql           # Macro SQL para criação de UDFs customizadas no PostgreSQL
+│   │   └── criar_funcoes.sql           # Macro SQL utilizado sobretudo para transformar a tabela de personagens
 │   ├── models/
 │   │   ├── bronze/
 │   │   │   ├── bronze_char.sql         # Modelo de extração/espelhamento de personagens (Raw)
@@ -65,22 +65,22 @@ tolkien_data_pipeline/
 │   │   │   │   └── dim_movie.sql       # Dimensão de filmes (modelagem dimensional)
 │   │   │   ├── facts/
 │   │   │   │   └── fact_quote.sql      # Tabela Fato contendo as citações e chaves estrangeiras
-│   │   │   └── metrics/
-│   │   │       ├── mart_birth_char.sql                 # Métrica: personagens por ano de nascimento
-│   │   │       ├── mart_birth_death_status_char.sql    # Métrica: personagens por status de nascimento/morte
-│   │   │       ├── mart_birth_race_death_status.sql    # Métrica: personagens por raças e status de mortalidade
-│   │   │       ├── mart_gender_char.sql                # Métrica: distribuição por gênero dos personagens
-│   │   │       ├── mart_movie.sql                      # Métrica: dados agregados de filmes
-│   │   │       ├── mart_quote_birth_char.sql           # Métrica: citações cruzadas com nascimento dos personagens
-│   │   │       ├── mart_quote_char_movie.sql           # Métrica: citações por personagem e filme
-│   │   │       ├── mart_quote_char.sql                 # Métrica: total de citações por personagem
-│   │   │       ├── mart_quote_gender_char.sql          # Métrica: citações por gênero do personagens
-│   │   │       ├── mart_quote_movie.sql                # Métrica: citações por filme
-│   │   │       ├── mart_quote_race_char.sql            # Métrica: citações por raça do personagens
-│   │   │       ├── mart_race_char.sql                  # Métrica: quantidade de personagens por raça
-│   │   │       ├── mart_race_gender_char.sql           # Métrica: cruzamento de raça e gênero dos personagens
-│   │   │       ├── mart_realm_char.sql                 # Métrica: personagens por reino
-│   │   │       ├── mart_trilogy_movies.sql             # Métrica: dados consolidados da trilogia
+│   │   │   └── metrics/                # Diferentes métricas criadas para facilitar as análises 
+│   │   │       ├── mart_birth_char.sql                 
+│   │   │       ├── mart_birth_death_status_char.sql   
+│   │   │       ├── mart_birth_race_death_status.sql    
+│   │   │       ├── mart_gender_char.sql               
+│   │   │       ├── mart_movie.sql                     
+│   │   │       ├── mart_quote_birth_char.sql           
+│   │   │       ├── mart_quote_char_movie.sql           
+│   │   │       ├── mart_quote_char.sql                 
+│   │   │       ├── mart_quote_gender_char.sql         
+│   │   │       ├── mart_quote_movie.sql                
+│   │   │       ├── mart_quote_race_char.sql            
+│   │   │       ├── mart_race_char.sql                 
+│   │   │       ├── mart_race_gender_char.sql           
+│   │   │       ├── mart_realm_char.sql                
+│   │   │       ├── mart_trilogy_movies.sql             
 │   │   │       └── schema.yml                          # Testes e documentação de toda a camada Gold
 │   │   └── sources.yml                 # Declaração das tabelas de origem (dados criados pelo script Python)
 │   ├── dbt_project.yml                 # Configurações globais do projeto dbt (pastas, materializações)
