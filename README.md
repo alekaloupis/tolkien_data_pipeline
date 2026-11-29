@@ -107,6 +107,14 @@ git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
 cd tolkien_data_pipeline
 ```
 
+2. Configurar as variáveis de ambiente
+
+```bash
+cp .env.example .env
+```
+Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
+
+
 
 
 
