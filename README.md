@@ -96,7 +96,7 @@ tolkien_data_pipeline/
 
 ## 5. Como executar o projeto 
 
-. Pré-requisitos: [Docker Desktop (https://docs.docker.com/)] e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
+. Pré-requisitos: [Docker Desktop] (https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
 
 
 
