@@ -100,14 +100,14 @@ tolkien_data_pipeline/
 
 ### Passo a Passo
 
-1. Clonar o repositório
+#### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
 cd tolkien_data_pipeline
 ```
 
-2. Configurar as variáveis de ambiente
+#### 2. Configurar as variáveis de ambiente
 
 ```bash
 cd database_tolkien
@@ -117,37 +117,37 @@ copy .env.example .env (Windows)
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
 
 
-3. Subindo os containeres
+#### 3. Subindo os containeres
 
 ```bash
 docker compose up -d
 ```
 Aguarde alguns instantes enquanto as imagens são construídas (incluindo a instalação do dbt em um ambiente virtual exclusivo) e o banco de dados é inicializado.
 
-4. Inicializando o Airflow apenas na primeira execução
+#### 4. Inicializando o Airflow apenas na primeira execução
 
 ```bash
 docker compose up airflow-init
 ```
 
-5. Acessando o Airflow:
+#### 5. Acessando o Airflow:
 
-.Abra o navegador e acesse: http://localhost:8080
+- Abra o navegador e acesse: http://localhost:8080
 
-.Usuário: airflow
+- Usuário: airflow
 
-.Senha: airflow (ou a senha configurada no seu docker-compose.yaml)
+- Senha: airflow (ou a senha configurada no seu docker-compose.yaml)
 
 
-6. Configurando a Conexão com o Banco de Dados (Crucial para o Cosmos):
+#### 6. Configurando a Conexão com o Banco de Dados (Crucial para o Cosmos):
    
 Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é necessário configurar a conexão no Airflow:
 
-a. No menu superior do Airflow, vá em Admin > Connections.
+- a. No menu superior do Airflow, vá em Admin > Connections.
 
-b. Clique no botão + (Add a new record) para criar uma nova conexão.
+- b. Clique no botão + (Add a new record) para criar uma nova conexão.
 
-c. Preencha com os seguintes dados:
+- c. Preencha com os seguintes dados:
 
    Connection Id: airflow_db
    Connection Type: Postgres
@@ -157,7 +157,7 @@ c. Preencha com os seguintes dados:
    Password: (A mesma senha definida no seu .env)
    Port: 5432 (porta interna do container)
 
-6. Executando o Pipeline:
+#### 7. Executando o Pipeline:
    
 Na interface do Airflow, localize a DAG ```tolkien_extract_and_transform``` e clique no botão de Play para iniciar o fluxo. Ela fará a extração e, ao final, disparará automaticamente a DAG ```tolkien_dbt_transformations ``` (gerenciada pelo Cosmos).
 
