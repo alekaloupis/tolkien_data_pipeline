@@ -110,7 +110,9 @@ cd tolkien_data_pipeline
 2. Configurar as variáveis de ambiente
 
 ```bash
-cp .env.example .env
+cd database_tolkien
+cp .env.example .env (Linux)
+copy .env.example .env (Windows)
 ```
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
 
@@ -135,6 +137,25 @@ docker compose up airflow-init
 .Usuário: airflow
 
 .Senha: airflow (ou a senha configurada no seu docker-compose.yaml)
+
+
+6. Configurando a Conexão com o Banco de Dados (Crucial para o Cosmos):
+   
+Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é necessário configurar a conexão no Airflow:
+
+a. No menu superior do Airflow, vá em Admin > Connections.
+
+b. Clique no botão + (Add a new record) para criar uma nova conexão.
+
+c. Preencha com os seguintes dados:
+
+   Connection Id: airflow_db
+   Connection Type: Postgres
+   Host: postgres (nome do serviço no docker-compose)
+   Database: (O mesmo definido no seu .env)
+   Login: (O mesmo definido no seu .env)
+   Password: (A mesma senha definida no seu .env)
+   Port: 5432 (porta interna do container)
 
 6. Executando o Pipeline:
    
