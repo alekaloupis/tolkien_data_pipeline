@@ -115,9 +115,30 @@ cp .env.example .env
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
 
 
+3. Subindo os containeres
 
+```bash
+docker compose up -d
+```
+Aguarde alguns instantes enquanto as imagens são construídas (incluindo a instalação do dbt em um ambiente virtual exclusivo) e o banco de dados é inicializado.
 
+4. Inicializando o Airflow apenas na primeira execução
 
+```bash
+docker compose up airflow-init
+```
+
+5. Acessando o Airflow:
+
+.Abra o navegador e acesse: http://localhost:8080
+
+.Usuário: airflow
+
+.Senha: airflow (ou a senha configurada no seu docker-compose.yaml)
+
+6. Executando o Pipeline:
+   
+Na interface do Airflow, localize a DAG ```bash tolkien_extract_and_transform``` e clique no botão de Play para iniciar o fluxo. Ela fará a extração e, ao final, disparará automaticamente a DAG ```bash tolkien_dbt_transformations ``` (gerenciada pelo Cosmos).
 
 
 
