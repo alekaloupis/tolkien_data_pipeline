@@ -138,7 +138,7 @@ docker compose up airflow-init
 
 6. Executando o Pipeline:
    
-Na interface do Airflow, localize a DAG ```bash tolkien_extract_and_transform``` e clique no botão de Play para iniciar o fluxo. Ela fará a extração e, ao final, disparará automaticamente a DAG ```bash tolkien_dbt_transformations ``` (gerenciada pelo Cosmos).
+Na interface do Airflow, localize a DAG ```tolkien_extract_and_transform``` e clique no botão de Play para iniciar o fluxo. Ela fará a extração e, ao final, disparará automaticamente a DAG ```tolkien_dbt_transformations ``` (gerenciada pelo Cosmos).
 
 
 
