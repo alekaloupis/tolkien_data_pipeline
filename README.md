@@ -124,12 +124,14 @@ docker compose up -d
 ```
 Aguarde alguns instantes enquanto as imagens são construídas (incluindo a instalação do dbt em um ambiente virtual exclusivo) e o banco de dados é inicializado.
 
-#### 4. Inicializando o Airflow apenas na primeira execução
+#### 4. Inicializando o Airflow (Apenas na primeira execução)
+
+Caso o banco de metadados do Airflow esteja sendo criado do zero, execute o comando de inicialização:
 
 ```bash
 docker compose up airflow-init
 ```
-Em caso de dificuldade de inicialização do Airflow webserver, executar: 
+Em algumas ocasiões, o serviço ```airflow-webserver ``` pode não iniciar automaticamente junto com os outros containers devido a tempo de inicialização ou conflitos de porta. Se você tentar acessar [http://localhost:8080] e a interface não carregar, force a inicialização do serviço com:
 
 ```bash
 docker compose up airflow-webserver
