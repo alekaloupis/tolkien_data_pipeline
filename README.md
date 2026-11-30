@@ -131,7 +131,7 @@ Caso o banco de metadados do Airflow esteja sendo criado do zero, execute o coma
 ```bash
 docker compose up airflow-init
 ```
-Em algumas ocasiões, o serviço ```airflow-webserver ``` pode não iniciar automaticamente junto com os outros containers devido a tempo de inicialização ou conflitos de porta. Se você tentar acessar [http://localhost:8080] e a interface não carregar, force a inicialização do serviço com:
+Em algumas ocasiões, o serviço ```airflow-webserver ``` pode não iniciar automaticamente junto com os outros containers devido a tempo de inicialização ou conflitos de porta. Se você tentar acessar http://localhost:8080 e a interface não carregar, force a inicialização do serviço com:
 
 ```bash
 docker compose up airflow-webserver
