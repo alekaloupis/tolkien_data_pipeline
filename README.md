@@ -12,15 +12,15 @@ O fluxo é organizado pela ferramenta Apache Airflow, que inicia a pipeline exec
 
 Este projeto foi criado utilizando as seguintes ferramentas: 
 
-. Orquestração: Apache Airflow (com Astronomer Cosmos)
+- Orquestração: Apache Airflow (com Astronomer Cosmos)
 
-. Transformação: dbt Core / dbt-postgres
+- Transformação: dbt Core / dbt-postgres
 
-. Armazenamento: PostgreSQL
+- Armazenamento: PostgreSQL
 
-. Infraestrutura: Docker e Docker Compose
+- Infraestrutura: Docker e Docker Compose
 
-. Linguagens: Python 3.11 e SQL 
+- Linguagens: Python 3.11 e SQL 
 
 ## 3. Arquitetura Medalhão
 
@@ -32,11 +32,11 @@ Essa arquitetura implementa o conceito de ELT (Extract, Load, Transform) no qual
 
 Destacamos abaixo a responsabilidade de cada uma das camadas da Arquitetura Medalhão
 
-. Bronze: camada responsável por armazenar os dados brutos extraídos diretamente da The One API. Nessa camada não são feitas transformações para que os dados em sua forma original permaneçam preservados.
+- Bronze: camada responsável por armazenar os dados brutos extraídos diretamente da The One API. Nessa camada não são feitas transformações para que os dados em sua forma original permaneçam preservados.
 
-. Silver: camada responsável por efetuar as transformações necessárias, a saber remoção de duplicados, normalização, padronização dos nomes das colunas, e definição correta da tipagem.
+- Silver: camada responsável por efetuar as transformações necessárias, a saber remoção de duplicados, normalização, padronização dos nomes das colunas, e definição correta da tipagem.
 
-. Gold: camada responsável por agregar e modelar os dados de forma adequada para os usuários finais, sejam outros analistas de dados ou de negócios. 
+- Gold: camada responsável por agregar e modelar os dados de forma adequada para os usuários finais, sejam outros analistas de dados ou de negócios. 
 
 
 ## 4. Estrutura do repositório 
@@ -154,19 +154,19 @@ Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é nec
 
 - c. Preencha com os seguintes dados:
 
-   Connection Id: airflow_db
+    - Connection Id: airflow_db
   
-   Connection Type: Postgres
+    - Connection Type: Postgres
   
-   Host: postgres (nome do serviço no docker-compose)
+    - Host: postgres (nome do serviço no docker-compose)
   
-   Database: (O mesmo definido no seu .env)
+    - Database: (O mesmo definido no seu .env)
   
-   Login: (O mesmo definido no seu .env)
+    - Login: (O mesmo definido no seu .env)
   
-   Password: (A mesma senha definida no seu .env)
+    - Password: (A mesma senha definida no seu .env)
   
-   Port: 5432 (porta interna do container)
+    - Port: 5432 (porta interna do container)
 
 #### 7. Executando o Pipeline:
    
