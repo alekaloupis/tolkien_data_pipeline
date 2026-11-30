@@ -174,11 +174,27 @@ Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é nec
    
 Na interface do Airflow, localize a DAG ```tolkien_extract_and_transform``` e clique no botão de Play para iniciar o fluxo. Ela fará a extração e, ao final, disparará automaticamente a DAG ```tolkien_dbt_transformations ``` (gerenciada pelo Cosmos).
 
+A integração do dbt com o Airflow através do Astronomer Cosmos permite a visualização do fluxo de transformação dos dados. Ao acessar a DAG ```tolkien_dbt_transformations ``` e clicar na Visualização em Grade (Graph View), é possível acompanhar visualmente todo o fluxo de transformação dos dados. 
 
+Dentre as vantagens de utilizar esse recurso é o monitoramento detalhado e granular das tarefas executadas desde a ingestão até a disponibilização dos dados em formato analítico. Em caso de falha em alguma regra ou modelo específico, o profissional não precisaria executar toda a pipeline por completo. Ao contrário disso, a interface visual permite a identificação do erro ocorrido na tarefa específica através do acesso aos logs, garantindo ainda a possibilidade de reexecução individual da tarefa.
 
+#### 8. Visualização dos dados na interface do Dbeaver (opcional)
 
+Por fim, caso deseje, o usuário poderá visualizar o banco de dados completo através da interface do [Dbeaver](https://dbeaver.io/), criando uma conexão nesse banco utilizando as credenciais definidas
 
+Como o banco de dados está rodando dentro de um container Docker, a conexão a partir da sua máquina local (host) deve ser feita através da porta externa mapeada, e não da porta padrão.
 
+As variáveis para conexão a serem utilizadas seriam: 
+
+  - Host: localhost
+    
+  - Porta: 5433
+    
+  - Banco de dados: (O mesmo definido no seu .env)
+
+  - Nome de usuário: (O mesmo definido no seu .env)
+
+  - Senha: (O mesmo definido no seu .env)
 
 
 
