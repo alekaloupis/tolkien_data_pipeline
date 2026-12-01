@@ -156,17 +156,21 @@ Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é nec
 
 - c. Preencha com os seguintes dados:
 
-   ## 🗄️ Configuração da Conexão do Airflow
+     - Connection Id: airflow_db
+  
+     - Connection Type: Postgres
+  
+     - Host: postgres (nome do serviço no docker-compose)
+  
+     - Database: (O mesmo definido no seu .env)
+  
+     - Login: (O mesmo definido no seu .env)
+  
+     - Password: (A mesma senha definida no seu .env)
+  
+     - Port: 5432 (porta interna do container)
 
-| Parâmetro | Valor |
-|---|---|
-| **Connection Id** | `airflow_db` |
-| **Connection Type** | `Postgres` |
-| **Host** | `postgres` *(nome do serviço no `docker-compose`)* |
-| **Database** | O mesmo definido no seu `.env` |
-| **Login** | O mesmo definido no seu `.env` |
-| **Password** | A mesma senha definida no seu `.env` |
-| **Port** | `5432` *(porta interna do container)* |
+
 
 > 💡 **Dica:** O `Host` deve ser o **nome do serviço** definido no `docker-compose.yml` (ex.: `postgres`), e **não** `localhost`, pois a conexão ocorre dentro da rede interna do Docker. A porta `5432` é a porta interna do container PostgreSQL — a porta exposta no host pode ser diferente (ex.: `5433`).
 
