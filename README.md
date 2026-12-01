@@ -186,15 +186,14 @@ Como o banco de dados está rodando dentro de um container Docker, a conexão a 
 
 As variáveis para conexão a serem utilizadas seriam: 
 
-  - Host: localhost
-    
-  - Porta: 5433
-    
-  - Banco de dados: (O mesmo definido no seu .env)
-
-  - Nome de usuário: (O mesmo definido no seu .env)
-
-  - Senha: (O mesmo definido no seu .env)
+ 
+| Parâmetro | Valor |
+|---|---|
+| **Host** | `localhost` |
+| **Porta** | `5433` |
+| **Banco de dados** | O mesmo definido no seu `.env` |
+| **Nome de usuário** | O mesmo definido no seu `.env` |
+| **Senha** | O mesmo definido no seu `.env` |
 
 
 
