@@ -118,9 +118,10 @@ cd database_tolkien
 cp .env.example .env (Linux)
 ```
 
-``bash
+```bash
 copy .env.example .env (Windows)
 ```
+
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
 
 
@@ -216,11 +217,6 @@ Novos ajustes serão feitos neste projeto ao longo do tempo
 
 Acompanhem!
 
-## 7. Autor
-
-Alessandro Figueiredo Kaloupis 
-
-Estudante de Análise / Engenharia de Dados / Tecnologia em geral
 
 
 
