@@ -1,6 +1,5 @@
-# Pipeline ELT completo para dados da API do universo Tolkien.
+# Pipeline ELT completo para dados da API do universo Tolkien
 
-## Ainda em construção
 
 ## 1. Sobre o projeto
 
@@ -99,7 +98,7 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
 
 ## 5. Como executar o projeto 
 
-. Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
+Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
 
 ### Passo a Passo
 
@@ -202,8 +201,15 @@ As variáveis para conexão a serem utilizadas seriam:
 | **Nome de usuário** | O mesmo definido no seu `.env` |
 | **Senha** | O mesmo definido no seu `.env` |
 
+## 6. Conclusão
 
+A construção desse projeto proporcionou a aquisição de diversos conhecimentos tais como funcionamento de APIs, extração de dados, escrita de consultas SQL, arquiteturas de organização dos dados, testes, dentre outros.
 
+Em breve publicaremos na plataforma Medium alguns artigos detalhando toda a jornada desde o início até a conclusão desse projeto. 
+
+Acompanhem!
+
+## Ainda em desenvolvimento!
 
 
 
