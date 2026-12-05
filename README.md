@@ -29,7 +29,7 @@ Dentre as vantagens da Arquitetura Medalhão, é possível destacar o isolamento
 
 Essa arquitetura implementa o conceito de ELT (Extract, Load, Transform) no qual primeiramente os dados são carregados no ambiente de destino. Em seguida, sofrem transformações, finalizando com a preparação para os usuários finais (analistas de dados, de negócios, etc). Dentre outras vantagens, o modelo ELT permite preservação do histórico bruto dos dados e ingestão mais veloz. 
 
-Destacamos abaixo a responsabilidade de cada uma das camadas da Arquitetura Medalhão
+Destacamos abaixo a responsabilidade de cada uma das camadas da Arquitetura Medalhão:
 
 - Bronze: camada responsável por armazenar os dados brutos extraídos diretamente da The One API. Nessa camada não são feitas transformações para que os dados em sua forma original permaneçam preservados.
 
@@ -106,7 +106,6 @@ Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The 
 
 ```bash
 git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
-cd tolkien_data_pipeline
 ```
 
 #### B. Configurar as variáveis de ambiente
@@ -182,7 +181,7 @@ Na interface do Airflow, localize a DAG ```tolkien_extract_and_transform``` e cl
 
 A integração do dbt com o Airflow através do Astronomer Cosmos permite a visualização do fluxo de transformação dos dados. Ao acessar a DAG ```tolkien_dbt_transformations ``` e clicar na Visualização em Grade (Graph View), é possível acompanhar visualmente todo o fluxo de transformação dos dados. 
 
-Dentre as vantagens de utilizar esse recurso é o monitoramento detalhado e granular das tarefas executadas desde a ingestão até a disponibilização dos dados em formato analítico. Em caso de falha em alguma regra ou modelo específico, o profissional não precisaria executar toda a pipeline por completo. Ao contrário disso, a interface visual permite a identificação do erro ocorrido na tarefa específica através do acesso aos logs, garantindo ainda a possibilidade de reexecução individual da tarefa.
+O monitoramento detalhado e granular das tarefas executadas desde a ingestão até a disponibilização dos dados em formato analítico é uma das vantagens de utilizar esse recurso. Em caso de falha em alguma regra ou modelo específico, o profissional não precisaria executar toda a pipeline por completo. Ao contrário disso, a interface visual permite a identificação do erro ocorrido na tarefa específica através do acesso aos logs, garantindo ainda a possibilidade de reexecução individual da tarefa.
 
 #### H. Visualização dos dados na interface do Dbeaver (opcional)
 
