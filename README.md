@@ -42,56 +42,57 @@ Destacamos abaixo a responsabilidade de cada uma das camadas da Arquitetura Meda
 ## 4. Estrutura do repositório 
 
 ```
-tolkien_data_pipeline/
-├── dags/
-│   └── tolkien_cosmos_dag.py           # Definição das DAGs do Airflow (Extração e Transformação via Cosmos)
-├── dbt_tolkien/                        # Diretório raiz do projeto dbt
-│   ├── macros/
-│   │   └── criar_funcoes.sql           # Macro SQL utilizado sobretudo para transformar a tabela de personagens
-│   ├── models/
-│   │   ├── bronze/
-│   │   │   ├── bronze_char.sql         # Modelo de extração/espelhamento de personagens (Raw)
-│   │   │   ├── bronze_movie.sql        # Modelo de extração/espelhamento de filmes (Raw)
-│   │   │   ├── bronze_quote.sql        # Modelo de extração/espelhamento de citações (Raw)
-│   │   │   └── schema.yml              # Definição de fontes, testes de qualidade e documentação da Bronze
-│   │   ├── silver/
-│   │   │   ├── silver_char.sql         # Modelo de limpeza, tipagem e padronização de personagens
-│   │   │   ├── silver_movie.sql        # Modelo de limpeza, tipagem e padronização de filmes
-│   │   │   ├── silver_quote.sql        # Modelo de limpeza, tipagem e padronização de citações
-│   │   │   └── schema.yml              # Definição de testes e documentação da Silver
-│   │   ├── gold/
-│   │   │   ├── dimensions/
-│   │   │   │   ├── dim_char.sql        # Dimensão de personagens (modelagem dimensional)
-│   │   │   │   └── dim_movie.sql       # Dimensão de filmes (modelagem dimensional)
-│   │   │   ├── facts/
-│   │   │   │   └── fact_quote.sql      # Tabela Fato contendo as citações e chaves estrangeiras
-│   │   │   └── metrics/                # Diferentes métricas criadas para facilitar as análises 
-│   │   │       ├── mart_birth_char.sql                 
-│   │   │       ├── mart_birth_death_status_char.sql   
-│   │   │       ├── mart_birth_race_death_status.sql    
-│   │   │       ├── mart_gender_char.sql               
-│   │   │       ├── mart_movie.sql                     
-│   │   │       ├── mart_quote_birth_char.sql           
-│   │   │       ├── mart_quote_char_movie.sql           
-│   │   │       ├── mart_quote_char.sql                 
-│   │   │       ├── mart_quote_gender_char.sql         
-│   │   │       ├── mart_quote_movie.sql                
-│   │   │       ├── mart_quote_race_char.sql            
-│   │   │       ├── mart_race_char.sql                 
-│   │   │       ├── mart_race_gender_char.sql           
-│   │   │       ├── mart_realm_char.sql                
-│   │   │       ├── mart_trilogy_movies.sql             
-│   │   │       └── schema.yml                          # Testes e documentação de toda a camada Gold
-│   │   └── sources.yml                 # Declaração das tabelas de origem (dados criados pelo script Python)
-│   ├── dbt_project.yml                 # Configurações globais do projeto dbt (pastas, materializações)
-│   └── profiles.yml                    # Credenciais de conexão com o PostgreSQL (via variáveis de ambiente)
-├── scripts/
-│   └── extract_api.py                  # Script Python de ingestão (Extrai da API e carrega na Bronze)
-├── .env.example                        # Template das variáveis de ambiente (sem dados sensíveis)
-├── .gitignore                          # Regras para evitar subir pastas temporárias e segredos
-├── docker-compose.yaml                 # Orquestração dos containers (Airflow, Postgres, etc)
-├── Dockerfile                          # Imagem customizada do Airflow com o ambiente virtual do dbt
-└── README.md                           # Documentação principal do projeto
+tolkien_data_pipeline/                    # Raiz do repositório (criada pelo git clone)
+└── database_tolkien/                     # Subpasta que contém todos os arquivos do projeto
+    ├── dags/
+    │   └── tolkien_cosmos_dag.py           # Definição das DAGs do Airflow (Extração e Transformação via Cosmos)
+    ├── dbt_tolkien/                        # Diretório raiz do projeto dbt
+    │   ├── macros/
+    │   │   └── criar_funcoes.sql           # Macro SQL utilizado sobretudo para transformar a tabela de personagens
+    │   ├── models/
+    │   │   ├── bronze/
+    │   │   │   ├── bronze_char.sql         # Modelo de extração/espelhamento de personagens (Raw)
+    │   │   │   ├── bronze_movie.sql        # Modelo de extração/espelhamento de filmes (Raw)
+    │   │   │   ├── bronze_quote.sql        # Modelo de extração/espelhamento de citações (Raw)
+    │   │   │   └── schema.yml              # Definição de fontes, testes de qualidade e documentação da Bronze
+    │   │   ├── silver/
+    │   │   │   ├── silver_char.sql         # Modelo de limpeza, tipagem e padronização de personagens
+    │   │   │   ├── silver_movie.sql        # Modelo de limpeza, tipagem e padronização de filmes
+    │   │   │   ├── silver_quote.sql        # Modelo de limpeza, tipagem e padronização de citações
+    │   │   │   └── schema.yml              # Definição de testes e documentação da Silver
+    │   │   ├── gold/
+    │   │   │   ├── dimensions/
+    │   │   │   │   ├── dim_char.sql        # Dimensão de personagens (modelagem dimensional)
+    │   │   │   │   └── dim_movie.sql       # Dimensão de filmes (modelagem dimensional)
+    │   │   │   ├── facts/
+    │   │   │   │   └── fact_quote.sql      # Tabela Fato contendo as citações e chaves estrangeiras
+    │   │   │   ├── metrics/                # Diferentes métricas criadas para facilitar as análises
+    │   │   │   │   ├── mart_birth_char.sql
+    │   │   │   │   ├── mart_birth_death_status_char.sql
+    │   │   │   │   ├── mart_birth_race_death_status.sql
+    │   │   │   │   ├── mart_gender_char.sql
+    │   │   │   │   ├── mart_movie.sql
+    │   │   │   │   ├── mart_quote_birth_char.sql
+    │   │   │   │   ├── mart_quote_char_movie.sql
+    │   │   │   │   ├── mart_quote_char.sql
+    │   │   │   │   ├── mart_quote_gender_char.sql
+    │   │   │   │   ├── mart_quote_movie.sql
+    │   │   │   │   ├── mart_quote_race_char.sql
+    │   │   │   │   ├── mart_race_char.sql
+    │   │   │   │   ├── mart_race_gender_char.sql
+    │   │   │   │   ├── mart_realm_char.sql
+    │   │   │   │   └── mart_trilogy_movies.sql
+    │   │   │   └── schema.yml              # Testes e documentação de toda a camada Gold (agora na raiz da gold)
+    │   │   └── sources.yml                 # Declaração das tabelas de origem (dados criados pelo script Python)
+    │   ├── dbt_project.yml                 # Configurações globais do projeto dbt (pastas, materializações)
+    │   └── profiles.yml                    # Credenciais de conexão com o PostgreSQL (via variáveis de ambiente)
+    ├── scripts/
+    │   └── extract_api.py                  # Script Python de ingestão (Extrai da API e carrega na Bronze)
+    ├── .env.example                        # Template das variáveis de ambiente (sem dados sensíveis)
+    ├── .gitignore                          # Regras para evitar subir pastas temporárias e segredos
+    ├── docker-compose.yaml                 # Orquestração dos containers (Airflow, Postgres, etc)
+    ├── Dockerfile                          # Imagem customizada do Airflow com o ambiente virtual do dbt
+    └── README.md                           # Documentação principal do projeto
 ```
 
 ## 5. Como executar o projeto 
@@ -100,14 +101,14 @@ tolkien_data_pipeline/
 
 ### Passo a Passo
 
-#### 1. Clonar o repositório
+#### A. Clonar o repositório
 
 ```bash
 git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
 cd tolkien_data_pipeline
 ```
 
-#### 2. Configurar as variáveis de ambiente
+#### B. Configurar as variáveis de ambiente
 
 ```bash
 cd database_tolkien
@@ -117,14 +118,14 @@ copy .env.example .env (Windows)
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
 
 
-#### 3. Subindo os containeres
+#### C. Subindo os containeres
 
 ```bash
 docker compose up -d
 ```
 Aguarde alguns instantes enquanto as imagens são construídas (incluindo a instalação do dbt em um ambiente virtual exclusivo) e o banco de dados é inicializado.
 
-#### 4. Inicializando o Airflow (Apenas na primeira execução)
+#### D. Inicializando o Airflow (Apenas na primeira execução)
 
 Caso o banco de metadados do Airflow esteja sendo criado do zero, execute o comando de inicialização:
 
@@ -137,7 +138,7 @@ Em algumas ocasiões, o serviço ```airflow-webserver ``` pode não iniciar auto
 docker compose up airflow-webserver
 ```
 
-#### 5. Acessando o Airflow:
+#### E. Acessando o Airflow:
 
 - Abra o navegador e acesse: http://localhost:8080
 
@@ -146,7 +147,7 @@ docker compose up airflow-webserver
 - Senha: airflow (ou a senha configurada no seu docker-compose.yaml)
 
 
-#### 6. Configurando a Conexão com o Banco de Dados (Crucial para o Cosmos):
+#### F. Configurando a Conexão com o Banco de Dados (Crucial para o Cosmos):
    
 Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é necessário configurar a conexão no Airflow:
 
@@ -174,7 +175,7 @@ Para que o dbt (via Astronomer Cosmos) consiga se conectar ao PostgreSQL, é nec
 
 > 💡 **Dica:** O `Host` deve ser o **nome do serviço** definido no `docker-compose.yml` (ex.: `postgres`), e **não** `localhost`, pois a conexão ocorre dentro da rede interna do Docker. A porta `5432` é a porta interna do container PostgreSQL — a porta exposta no host pode ser diferente (ex.: `5433`).
 
-#### 7. Executando o Pipeline:
+#### G. Executando o Pipeline:
    
 Na interface do Airflow, localize a DAG ```tolkien_extract_and_transform``` e clique no botão de Play para iniciar o fluxo. Ela fará a extração e, ao final, disparará automaticamente a DAG ```tolkien_dbt_transformations ``` (gerenciada pelo Cosmos).
 
@@ -182,7 +183,7 @@ A integração do dbt com o Airflow através do Astronomer Cosmos permite a visu
 
 Dentre as vantagens de utilizar esse recurso é o monitoramento detalhado e granular das tarefas executadas desde a ingestão até a disponibilização dos dados em formato analítico. Em caso de falha em alguma regra ou modelo específico, o profissional não precisaria executar toda a pipeline por completo. Ao contrário disso, a interface visual permite a identificação do erro ocorrido na tarefa específica através do acesso aos logs, garantindo ainda a possibilidade de reexecução individual da tarefa.
 
-#### 8. Visualização dos dados na interface do Dbeaver (opcional)
+#### H. Visualização dos dados na interface do Dbeaver (opcional)
 
 Por fim, caso deseje, o usuário poderá visualizar o banco de dados completo através da interface do [Dbeaver](https://dbeaver.io/), criando uma conexão nesse banco utilizando as credenciais definidas
 
