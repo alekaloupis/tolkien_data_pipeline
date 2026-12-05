@@ -112,7 +112,13 @@ git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
 
 ```bash
 cd database_tolkien
+```
+
+```bash
 cp .env.example .env (Linux)
+```
+
+``bash
 copy .env.example .env (Windows)
 ```
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
@@ -132,7 +138,7 @@ Caso o banco de metadados do Airflow esteja sendo criado do zero, execute o coma
 ```bash
 docker compose up airflow-init
 ```
-Em algumas ocasiões, o serviço ```airflow-webserver ``` pode não iniciar automaticamente junto com os outros containers devido a tempo de inicialização ou conflitos de porta. Se você tentar acessar http://localhost:8080 e a interface não carregar, force a inicialização do serviço com:
+Em algumas ocasiões, o serviço  ```airflow-webserver ``` pode não iniciar automaticamente junto com os outros containers devido a tempo de inicialização ou conflitos de porta. Se você tentar acessar http://localhost:8080 e a interface não carregar, force a inicialização do serviço com:
 
 ```bash
 docker compose up airflow-webserver
@@ -202,13 +208,20 @@ As variáveis para conexão a serem utilizadas seriam:
 
 ## 6. Conclusão
 
-A construção desse projeto proporcionou a aquisição de diversos conhecimentos tais como funcionamento de APIs, extração de dados, escrita de consultas SQL, arquiteturas de organização dos dados, testes, dentre outros.
+A construção desse projeto proporcionou a aquisição de diversos conhecimentos tais como funcionamento de APIs, extração de dados, escrita de consultas SQL, arquiteturas de organização dos dados, testes, dentre outros. 
 
 Em breve publicaremos na plataforma Medium alguns artigos detalhando toda a jornada desde o início até a conclusão desse projeto. 
 
+Novos ajustes serão feitos neste projeto ao longo do tempo
+
 Acompanhem!
 
-## Ainda em desenvolvimento!
+## 7. Autor
+
+Alessandro Figueiredo Kaloupis 
+
+Estudante de Análise / Engenharia de Dados / Tecnologia em geral
+
 
 
 
