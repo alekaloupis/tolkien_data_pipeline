@@ -82,10 +82,12 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
     │   │   │   │   ├── mart_race_gender_char.sql
     │   │   │   │   ├── mart_realm_char.sql
     │   │   │   │   └── mart_trilogy_movies.sql
-    │   │   │   └── schema.yml              # Testes e documentação de toda a camada Gold (agora na raiz da gold)
+    │   │   │   └── schema.yml              # Testes e documentação de toda a camada Gold (na raiz da gold)
     │   │   └── sources.yml                 # Declaração das tabelas de origem (dados criados pelo script Python)
     │   ├── dbt_project.yml                 # Configurações globais do projeto dbt (pastas, materializações)
-    │   └── profiles.yml                    # Credenciais de conexão com o PostgreSQL (via variáveis de ambiente)
+    │   ├── profiles.yml                    # Credenciais de conexão com o PostgreSQL (via variáveis de ambiente)
+    │   ├── packages.yml                    # Declaração de dependências/pacotes externos do dbt
+    │   └── package-lock.yml                # Lockfile que trava as versões exatas dos pacotes instalados
     ├── scripts/
     │   └── extract_api.py                  # Script Python de ingestão (Extrai da API e carrega na Bronze)
     ├── .env.example                        # Template das variáveis de ambiente (sem dados sensíveis)
