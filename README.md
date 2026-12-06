@@ -111,6 +111,10 @@ git clone https://github.com/alekaloupis/tolkien_data_pipeline.git
 #### B. Configurar as variáveis de ambiente
 
 ```bash
+cd tolkien_data_pipeline
+```
+
+```bash
 cd database_tolkien
 ```
 
