@@ -118,15 +118,27 @@ cd tolkien_data_pipeline
 cd database_tolkien
 ```
 
-```bash
-cp .env.example .env (Linux)
-```
+##### Para ambiente Linux: 
 
 ```bash
-copy .env.example .env (Windows)
+cp .env.example .env
+```
+
+##### Para ambiente Windows: 
+
+```bash
+copy .env.example .env 
 ```
 
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
+
+##### É necessário também gerar uma chave para a variável de ambiente AIRFLOW__WEBSERVER__SECRET_KEY
+
+##### Para isto podemos utilizar o seguinte código: 
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```bash
 
 
 #### C. Subindo os containeres
