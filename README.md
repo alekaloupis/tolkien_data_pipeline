@@ -132,9 +132,7 @@ copy .env.example .env
 
 Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados.
 
-##### É necessário também gerar uma chave para a variável de ambiente AIRFLOW__WEBSERVER__SECRET_KEY
-
-##### Para isto podemos utilizar o seguinte código: 
+É necessário também gerar uma chave para a variável de ambiente AIRFLOW__WEBSERVER__SECRET_KEY. Para isto podemos utilizar o seguinte código: 
 
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(32))"
