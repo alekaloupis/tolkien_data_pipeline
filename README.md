@@ -138,7 +138,7 @@ Abra o arquivo .env e insira seu token da API e as credenciais do banco de dados
 
 ```bash
 python -c "import secrets; print(secrets.token_urlsafe(32))"
-```bash
+```
 
 
 #### C. Subindo os containeres
