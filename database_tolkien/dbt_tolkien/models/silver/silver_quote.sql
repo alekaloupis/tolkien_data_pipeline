@@ -1,11 +1,19 @@
+-- ==============================================================================
+-- Modelo: silver_quote
+-- Camada: Silver (Cleansed / Intermediate)
+-- Descrição: Tabela de filmes limpa, padronizada e enriquecida. 
+-- Aplicação de funções para transformar os nomes das colunas, colunas renomeadas, arredondar valores para facilitar as analises futuras
+-- Granularidade: 1 linha por filme (id_movie).
+-- Fonte: bronze_quote
+-- Materialização: table (persistido para garantir performance na camada Gold).
+-- ==============================================================================
+
+
 {{ config(materialized='table') }}
 
-/*Uma query que serve apenas para alterarmos o nome das colunas e alterar os registros dos 
-personagens Snaga e Witch King of Angmar pois como estavam duplicados, deletamos uma versao deles da 
-tabela de personagens*/
-
-/*Entao para que nas proximas camadas os joins funcionem os ids de personagem no qual estao registrados os dialogos 
-dialogos precisam estar compativeis com os ids presentes na tabela de personagens*/
+-- CTE 1 (UNICA) = Alteração no id de dois personagens para garantir os joins com a tabela de personagens 
+-- Esses personagens que alteramos o id estavam duplicados na tabela de personagens
+-- Como o registro do dialogo foi feito nos ids descartados, fizemos o ajuste no id
 
 with tabela1 as(
 select 
