@@ -1,4 +1,4 @@
-- ==============================================================================
+-- ==============================================================================
 -- Modelo: mart_quote_birh_char
 -- Camada: Gold (Mart / Analítica)
 -- Descrição: Tabela analítica que calcula a volumetria de diálogos dos 
