@@ -101,7 +101,7 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
 | Tabela | Descrição | Granularidade |
 |---|---|---|
 |mart_birth_char|Distribuição percentual de personagens por Era de Nascimento.|1 linha por Era de Nascimento (birth_char)|
-
+mart_birth_death_status_char|Contagem de personagens cruzando a Era de Nascimento com o Status de Vida/Morte|1 linha por combinação de (birth_char + death_status)|
 
 ## 6. Como executar o projeto 
 
