@@ -1,3 +1,25 @@
+-- ==============================================================================
+-- Modelo: mart_movie
+-- Camada: Gold (Mart / Analítica)
+-- Descrição: Tabela analítica de filmes contendo dados brutos, formatação de tempo, 
+--            rankings comparativos dentro de cada trilogia e métricas percentuais 
+--            (orçamento, bilheteria e prêmios).
+-- Granularidade: 1 linha por filme (movie_key).
+-- Fonte: dim_movie
+-- Materialização: table (persistido fisicamente para performance de consumo em BI).
+-- 
+-- Lógica de Negócio / Técnica:
+--   - runtime_agg: Formata a duração em minutos para o padrão "XhYmin".
+--   - ranking_time, ranking_budget, ranking_boxoffice: colunas para ranquear os filmes apenas dentro de sua 
+--     própria trilogia de acordo com o tempo de duração do filme (ranking_time), 
+--     orçamento (ranking_budget), bilheteria (ranking_boxoffice)    
+--   - perc_budget e perc_boxoffice: Cálculo da representatividade percentual de cada filme no total da trilogia 
+--     no quesito orçamento (perc_budget) e bilheteria (box_office)
+--   - perc_noms_wins: Calcula a taxa de conversão de indicações em vitórias no Oscar
+-- ==============================================================================
+
+
+
 {{config (materialized = 'table')}}
 
 select
