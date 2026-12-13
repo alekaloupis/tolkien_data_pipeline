@@ -100,7 +100,7 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
 
 | Tabela | Descrição | Granularidade |
 |---|---|---|
-
+|mart_birth_char|Distribuição percentual de personagens por Era de Nascimento. Útil para responder "Qual era a era com mais personagens na obra?".|1 linha por Era de Nascimento (birth_char)|
 
 
 ## 6. Como executar o projeto 
