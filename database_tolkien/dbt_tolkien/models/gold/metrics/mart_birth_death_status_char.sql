@@ -3,12 +3,12 @@
 -- Camada: Gold (Mart / Analítica)
 -- Descrição: Tabela analítica que calcula a volumetria 
 --            de personagens agrupados por sua era de nascimento (birth_char) + status de mortalidade (death_status)
--- Granularidade: 1 linha por era de nascimento (birth_char).
+-- Granularidade: 1 linha por (birth_char, death_status).
 -- Fonte: dim_char
 -- Materialização: table (persistido fisicamente para performance de consumo em BI).
 -- 
 -- Lógica de Negócio / Técnica:
---   - qtd_char: Contagem total de personagens cruzando as variaveis era de nascimento (birth_char) + status de mortalidade (death_status)
+--   - qtde_char: Contagem total de personagens cruzando as variaveis: era de nascimento (birth_char) e status de mortalidade (death_status)
 -- ==============================================================================
 
 
