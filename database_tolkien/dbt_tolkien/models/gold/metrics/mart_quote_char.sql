@@ -3,7 +3,7 @@
 -- Camada: Gold (Mart / Analítica)
 -- Descrição: Tabela analítica que calcula a volumetria de diálogos por personagem (name_char).
 -- Granularidade: 1 linha por personagem (name_char).
--- Fonte: dim_char
+-- Fonte: fact_quote
 -- Materialização: table (persistido fisicamente para performance de consumo em BI).
 -- 
 -- Lógica de Negócio / Técnica:
