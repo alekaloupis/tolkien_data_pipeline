@@ -1,3 +1,22 @@
+-- ==============================================================================
+-- Modelo: mart_trilogy_movies
+-- Camada: Gold (Mart / Analítica)
+-- Descrição: Tabela analítica agregada no nível de Trilogia. Consolida métricas 
+--            de todos os filmes de uma mesma franquia (tempo total, orçamento, 
+--            bilheteria, prêmios e avaliação crítica).
+-- Granularidade: 1 linha por Trilogia (trilogy_name).
+-- Fonte: dim_movie
+-- Materialização: table (persistido fisicamente para performance de consumo em BI).
+-- 
+-- Lógica de Negócio / Técnica:
+--   - Utiliza CTE (tabela1) para separar a etapa de agregação (SUM, AVG, COUNT) 
+--     da etapa de formatação e cálculo de KPIs, garantindo legibilidade e manutenção.
+--   - runtime_agg: Converte o tempo total de minutos para o formato "XhYmin".
+--   - noms_wins_perc: Calcula a taxa de conversão de indicações em vitórias no Oscar.
+-- ==============================================================================
+
+
+
 {{config (materialized = 'table')}}
 
 
