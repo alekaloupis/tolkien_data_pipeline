@@ -65,7 +65,7 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
     │   │   │   │   └── dim_movie.sql       # Dimensão de filmes (modelagem dimensional)
     │   │   │   ├── facts/
     │   │   │   │   └── fact_quote.sql      # Tabela Fato contendo as citações e chaves estrangeiras
-    │   │   │   ├── metrics/                # Diferentes métricas criadas para facilitar as análises
+    │   │   │   ├── metrics/                # Diferentes métricas criadas para facilitar as análises (ver tópico 5 para detalhes)
     │   │   │   │   ├── mart_birth_char.sql
     │   │   │   │   ├── mart_birth_death_status_char.sql
     │   │   │   │   ├── mart_birth_race_death_status.sql
