@@ -100,9 +100,9 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
 
 | Tabela | Descrição | Granularidade |
 |---|---|---|
-|mart_birth_char|Distribuição percentual de personagens por era de Nascimento|1 linha por era de nascimento (birth_char)|
-mart_birth_death_status_char|Contagem de personagens cruzando a era de nascimento com o status de vida/morte|1 linha por combinação de (birth_char + death_status)|
-|mart_birth_race_death_status|Contagem de personagens cruzando era de nascimento,raça e status de vida/morte|1 linha por (birth_char + race_char + death_status)|
+|mart_birth_char|Distribuição percentual de personagens por era de nascimento|1 linha por era de nascimento (birth_char)|
+mart_birth_death_status_char|Contagem de personagens cruzando a era de nascimento com o status de mortalidade do personagem|1 linha por combinação de (birth_char + death_status)|
+|mart_birth_race_death_status|Contagem de personagens cruzando era de nascimento,raça e status de mortalidade do personagem|1 linha por (birth_char + race_char + death_status)|
 |mart_gender_char|Distribuição percentual de personagens por gênero|1 linha por gênero (gender_char|
 |mart_movie|Tabela analítica com KPIs dos filmes. Inclui formatação de duração, rankings comparativos dentro de cada trilogia (tempo, orçamento, bilheteria), participação percentual no orçamento/bilheteria da trilogia e taxa de conversão de indicações em vitórias no Oscar|1 linha por filme (movie_key)|
 |mart_quote_birth_char|Distribuição percentual de diálogos nos filmes por era de nascimento dos personagens|1 linha por gênero (gender_char)|
@@ -113,8 +113,8 @@ mart_birth_death_status_char|Contagem de personagens cruzando a era de nasciment
 |mart_quote_race_char|Contagem de diálogos dos filmes por raça do personagem|1 linha por raça (race_char)|
 |mart_race_char|Análise demográfica por raça. Inclui volumetria de personagens, representatividade global e o detalhamento do status de mortalidade (vivos, mortos e desconhecidos) por raça|1 linha por raça (race_char)|
 |mart_race_gender_char|Distribuição percentual dos personagens cruzando as variáveis de raça e gênero|1 linha por (race_char + gender_char)|
-||||
-||||
+|mart_realm_char|Contagem de personagens por reino ao qual pertencem|1 linha por reino (realm_char)|
+|mart_trilogy_movies|Visão consolidada por trilogia. Agrega tempo total de exibição, orçamento, bilheteria, prêmios e média de avaliação da crítica. Ideal para comparar o desempenho macro das franquias|1 linha por trilogia (trilogy_name)|
 ## 6. Como executar o projeto 
 
 Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
