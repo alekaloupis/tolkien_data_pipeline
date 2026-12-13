@@ -100,9 +100,21 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
 
 | Tabela | Descrição | Granularidade |
 |---|---|---|
-|mart_birth_char|Distribuição percentual de personagens por Era de Nascimento.|1 linha por Era de Nascimento (birth_char)|
-mart_birth_death_status_char|Contagem de personagens cruzando a Era de Nascimento com o Status de Vida/Morte|1 linha por combinação de (birth_char + death_status)|
-
+|mart_birth_char|Distribuição percentual de personagens por era de Nascimento|1 linha por era de nascimento (birth_char)|
+mart_birth_death_status_char|Contagem de personagens cruzando a era de nascimento com o status de vida/morte|1 linha por combinação de (birth_char + death_status)|
+|mart_birth_race_death_status|Contagem de personagens cruzando era de nascimento,raça e status de vida/morte|1 linha por (birth_char + race_char + death_status)|
+|mart_gender_char|Distribuição percentual de personagens por gênero|1 linha por gênero (gender_char|
+|mart_movie|Tabela analítica com KPIs dos filmes. Inclui formatação de duração, rankings comparativos dentro de cada trilogia (tempo, orçamento, bilheteria), participação percentual no orçamento/bilheteria da trilogia e taxa de conversão de indicações em vitórias no Oscar|1 linha por filme (movie_key)|
+|mart_quote_birth_char|Distribuição percentual de diálogos nos filmes por era de nascimento dos personagens|1 linha por gênero (gender_char)|
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+||||
+||||
 ## 6. Como executar o projeto 
 
 Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
