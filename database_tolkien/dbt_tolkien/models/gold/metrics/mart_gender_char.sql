@@ -1,4 +1,4 @@
-- ==============================================================================
+-- ==============================================================================
 -- Modelo: mart_gender_char
 -- Camada: Gold (Mart / Analítica)
 -- Descrição: Tabela analítica que calcula a volumetria e a distribuição percentual 
