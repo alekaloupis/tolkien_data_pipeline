@@ -1,4 +1,4 @@
-- ==============================================================================
+-- ==============================================================================
 -- Modelo: mart_quote_char
 -- Camada: Gold (Mart / Analítica)
 -- Descrição: Tabela analítica que calcula a volumetria de diálogos por personagem (name_char).
