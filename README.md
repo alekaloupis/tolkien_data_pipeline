@@ -96,7 +96,18 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
     └── README.md                           # Documentação principal do projeto
 ```
 
-## 5. Como executar o projeto 
+## 5. Detalhando as tabelas mart  
+
+| Tabela | Descrição | Granularidade |
+|---|---|
+| **Host** | `localhost` |
+| **Porta** | `5433` |
+| **Banco de dados** | O mesmo definido no seu `.env` |
+| **Nome de usuário** | O mesmo definido no seu `.env` |
+| **Senha** | O mesmo definido no seu `.env` |
+
+
+## 6. Como executar o projeto 
 
 Pré-requisitos: [Docker Desktop](https://docs.docker.com/) e uma conta na [The One API](https://the-one-api.dev/) para obter o API Token
 
@@ -221,7 +232,7 @@ As variáveis para conexão a serem utilizadas seriam:
 | **Nome de usuário** | O mesmo definido no seu `.env` |
 | **Senha** | O mesmo definido no seu `.env` |
 
-## 6. Conclusão
+## 7. Conclusão
 
 A construção desse projeto proporcionou a aquisição de diversos conhecimentos tais como funcionamento de APIs, extração de dados, escrita de consultas SQL, arquiteturas de organização dos dados, testes, dentre outros. 
 
