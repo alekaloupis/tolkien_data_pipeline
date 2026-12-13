@@ -1,3 +1,18 @@
+--- ==============================================================================
+-- Modelo: mart_quote_gender_char
+-- Camada: Gold (Mart / Analítica)
+-- Descrição: Tabela analítica que calcula a volumetria e a distribuição percentual de diálogos dos filmes
+-- por gênero do personagem
+-- Granularidade: 1 linha por gênero do personagem (gender_char).
+-- Fonte: fact_quote
+-- Materialização: table (persistido fisicamente para performance de consumo em BI).
+-- 
+-- Lógica de Negócio / Técnica:
+--   - qtde_dialogos: Contagem total de diálogos dos filmes por gênero
+--   - prop_dialogos: Distribuição percentual de diálogos dos filmes por gênero 
+-- ==============================================================================
+
+
 {{config (materialized = 'table')}}
 
 
