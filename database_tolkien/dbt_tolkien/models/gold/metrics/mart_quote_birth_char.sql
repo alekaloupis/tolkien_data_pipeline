@@ -2,9 +2,9 @@
 -- Modelo: mart_quote_birth_char
 -- Camada: Gold (Mart / Analítica)
 -- Descrição: Tabela analítica que calcula a volumetria de diálogos dos 
---            personagens agrupados por gênero (gender_char).
--- Granularidade: 1 linha por gênero (gender_char).
--- Fonte: dim_char
+--            personagens agrupados por era de nascimento (birth_char).
+-- Granularidade: 1 linha por era de nascimento (birth_char).
+-- Fonte: fact_quote
 -- Materialização: table (persistido fisicamente para performance de consumo em BI).
 -- 
 -- Lógica de Negócio / Técnica:
