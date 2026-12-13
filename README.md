@@ -99,12 +99,8 @@ tolkien_data_pipeline/                    # Raiz do repositório (criada pelo gi
 ## 5. Detalhando as tabelas mart  
 
 | Tabela | Descrição | Granularidade |
-|---|---|
-| **Host** | `localhost` |
-| **Porta** | `5433` |
-| **Banco de dados** | O mesmo definido no seu `.env` |
-| **Nome de usuário** | O mesmo definido no seu `.env` |
-| **Senha** | O mesmo definido no seu `.env` |
+|---|---|---|
+
 
 
 ## 6. Como executar o projeto 
