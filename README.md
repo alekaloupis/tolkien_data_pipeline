@@ -107,12 +107,12 @@ mart_birth_death_status_char|Contagem de personagens cruzando a era de nasciment
 |mart_movie|Tabela analítica com KPIs dos filmes. Inclui formatação de duração, rankings comparativos dentro de cada trilogia (tempo, orçamento, bilheteria), participação percentual no orçamento/bilheteria da trilogia e taxa de conversão de indicações em vitórias no Oscar|1 linha por filme (movie_key)|
 |mart_quote_birth_char|Distribuição percentual de diálogos nos filmes por era de nascimento dos personagens|1 linha por gênero (gender_char)|
 |mart_quote_char_movie|Contagem de diálogos dos personagens cruzando nome do personagem e filme|1 linha por (name_char + name_movie)|
-|mart_quote_char|Contagem de diálogos dos personagens nos filmes|1 linha por (name_char)|
-|mart_quote_gender_char|Distribuição percentual dos diálogos nos filmes por gênero do personagem|1 linha por (gender_char)|
-||||
-||||
-||||
-||||
+|mart_quote_char|Contagem de diálogos dos personagens nos filmes|1 linha por nome do personagem (name_char)|
+|mart_quote_gender_char|Distribuição percentual dos diálogos nos filmes por gênero do personagem|1 linha por gênero (gender_char)|
+|mart_quote_movie|Distribuição percentual de diálogos por filme|1 linha por filme (name_movie)|
+|mart_quote_race_char|Contagem de diálogos dos filmes por raça do personagem|1 linha por raça (race_char)|
+|mart_race_char|Análise demográfica por raça. Inclui volumetria de personagens, representatividade global e o detalhamento do status de mortalidade (vivos, mortos e desconhecidos) por raça|1 linha por raça (race_char)|
+|mart_race_gender_char|Distribuição percentual dos personagens cruzando as variáveis de raça e gênero|1 linha por (race_char + gender_char)|
 ||||
 ||||
 ## 6. Como executar o projeto 
