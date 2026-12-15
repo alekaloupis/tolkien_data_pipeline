@@ -244,8 +244,6 @@ As variáveis para conexão a serem utilizadas seriam:
 
 A construção desse projeto proporcionou a aquisição de diversos conhecimentos tais como funcionamento de APIs, extração de dados, escrita de consultas SQL, arquiteturas de organização dos dados, testes, dentre outros. 
 
-Em breve publicaremos na plataforma Medium alguns artigos detalhando toda a jornada desde o início até a conclusão desse projeto. 
-
 Novos ajustes serão feitos neste projeto ao longo do tempo
 
 Acompanhem!
